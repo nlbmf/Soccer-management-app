@@ -1,0 +1,59 @@
+/**
+ * Abstract Player class representing a generic soccer player.
+ * Holds basic information such as name, age, position, goals, assists, and minutes played.
+ */
+public abstract class Player {
+
+    private static int nextID = 1; // Auto-increment player ID
+
+    protected int playerID;
+    protected String firstName;
+    protected String lastName;
+    protected int age;
+    protected String position;
+
+    protected int goals;
+    protected int assists;
+    protected int minutesPlayed;
+
+    // Constructor
+    public Player(String firstName, String lastName, int age, String position) {
+        this.playerID = nextID++;
+        this.firstName = firstName;
+        this.lastName = lastName;
+        this.age = age;
+        this.position = position;
+        this.goals = 0;
+        this.assists = 0;
+        this.minutesPlayed = 0;
+    }
+
+    // Getters and setters
+    public int getPlayerID() { return playerID; }
+    public String getFirstName() { return firstName; }
+    public void setFirstName(String firstName) { this.firstName = firstName; }
+    public String getLastName() { return lastName; }
+    public void setLastName(String lastName) { this.lastName = lastName; }
+    public int getAge() { return age; }
+    public void setAge(int age) { this.age = age; }
+    public String getPosition() { return position; }
+    public void setPosition(String position) { this.position = position; }
+    public int getGoals() { return goals; }
+    public void addGoal() { goals++; }
+    public int getAssists() { return assists; }
+    public void addAssist() { assists++; }
+    public int getMinutesPlayed() { return minutesPlayed; }
+    public void addMinutes(int minutes) { minutesPlayed += minutes; }
+
+    // Abstract method to get player type
+    public abstract String getPlayerType();
+
+    // Display player info
+    @Override
+    public String toString() {
+        return String.format(
+            "%s %s (ID: %d) - %s | Age: %d | Goals: %d | Assists: %d | Minutes: %d",
+            firstName, lastName, playerID, position, age, goals, assists, minutesPlayed
+        );
+    }
+}
